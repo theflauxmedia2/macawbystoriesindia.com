@@ -8,6 +8,7 @@ import { buildArticleSchema, buildBreadcrumbSchema } from '@/components/seo/stru
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Calendar, Clock, ArrowLeft } from 'lucide-react';
+import { filePosts } from '@/lib/blogFiles';
 
 const BLOGS = [
   {
@@ -497,7 +498,8 @@ const BLOGS = [
 const BlogDetail = () => {
   const { slug } = useParams();
 
-  const blog = useMemo(() => BLOGS.find(b => b.slug === slug), [slug]);
+  // File posts (content/blog/*.json) first, then the hand-written ones above.
+  const blog = useMemo(() => [...filePosts, ...BLOGS].find(b => b.slug === slug), [slug]);
 
   if (!blog) {
     return (
