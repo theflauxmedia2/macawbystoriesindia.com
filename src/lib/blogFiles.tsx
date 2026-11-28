@@ -1,0 +1,50 @@
+// Posts from content/blog/<slug>.json (D-27 in flaux-surface), in the same shape as the hand-written BLOGS in
+// pages/BlogDetail.tsx and the list in pages/Media.tsx, so both pages show them next to the older posts.
+// Checks and the plain-HTML copies for search engines happen at build time in scripts/prerender-blog.mjs.
+import type { ReactNode } from 'react';
+import facts from '../../content/blog/_facts.json';
+
+type Section = { heading: string; paragraphs: string[]; list?: string[] };
+type PostFile = {
+  slug: string; title: string; description: string; datePublished: string; image: string; imageAlt: string;
+  keywords: string[]; sections: Section[]; category?: string; author?: string;
+};
+
+const FACTS = facts as Record<string, string>;
+const fill = (t: string) => t.replace(/\{\{(\w+)\}\}/g, (_, n: string) => FACTS[n] ?? `{{${n}}}`);
+
+const files = import.meta.glob<PostFile>('../../content/blog/[!_]*.json', { eager: true, import: 'default' });
+
+export const filePosts = Object.values(files)
+  .sort((a, b) => b.datePublished.localeCompare(a.datePublished))
+  .map((p) => {
+    const words = p.sections.flatMap((s) => [...s.paragraphs, ...(s.list ?? [])]).join(' ').split(/\s+/).length;
+    const content: ReactNode = (
+      <div>
+        {p.sections.map((s) => (
+          <section key={s.heading} className="mb-8">
+            <h2 className="font-cinzel text-2xl font-bold text-primary mb-3">{fill(s.heading)}</h2>
+            {s.paragraphs.map((t) => (
+              <p key={t} className="text-foreground leading-relaxed mb-4">{fill(t)}</p>
+            ))}
+            {s.list && (
+              <ul className="list-disc pl-6 space-y-2 text-foreground">
+                {s.list.map((t) => <li key={t}>{fill(t)}</li>)}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+    );
+    return {
+      slug: p.slug,
+      title: fill(p.title),
+      author: p.author || 'Macaw by Stories',
+      date: p.datePublished,
+      readTime: `${Math.max(1, Math.round(words / 200))} min read`,
+      image: p.image,
+      excerpt: fill(p.description),
+      category: p.category || 'lifestyle',
+      content,
+    };
+  });

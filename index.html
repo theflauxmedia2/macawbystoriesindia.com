@@ -20,6 +20,7 @@
       function gtag() {dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'AW-17708633902');
+      // GA4 (theflauxmedia2@gmail.com): add gtag('config', 'G-…') here once the property exists.
     </script>
 
     <link rel="apple-touch-icon" sizes="180x180" href="/lovable-uploads/aeb86edc-b26e-4db4-a52f-ce91f9aa64d1.png" />
@@ -150,6 +151,8 @@
 
   <body>
     <div id="root"></div>
+    <!-- GA events for call / WhatsApp / directions / booking taps (public/track-clicks.js). -->
+    <script src="/track-clicks.js" defer></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

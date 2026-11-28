@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { ExternalLink, Calendar, Newspaper, BookOpen, User, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { filePosts } from '@/lib/blogFiles';
 
 const Media = () => {
   const seo = pageSeo.media;
@@ -136,6 +137,9 @@ const Media = () => {
       readTime: '6 min read',
       image: '/party/2.webp',
     },
+    // Posts from content/blog/*.json, newest first, after the hand-written ones above.
+    ...filePosts.map((p, i) => ({ id: 1000 + i, title: p.title, slug: p.slug, excerpt: p.excerpt, content: p.excerpt,
+      category: p.category, author: p.author, date: p.date, readTime: p.readTime, image: p.image, featured: false })),
   ];
 
   const filteredPosts = selectedCategory === 'all' 
