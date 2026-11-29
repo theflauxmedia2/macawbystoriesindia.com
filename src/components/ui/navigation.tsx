@@ -25,7 +25,11 @@ export const Navigation = ({ onBookTableClick }: NavigationProps) => {
   const navItems = [
     { label: 'Home', href: '/', type: 'route' },
     { label: 'About Us', href: '/about-us', type: 'route' },
-    { label: 'Locations', href: '/locations', type: 'route' },
+    { label: 'Locations', href: '/locations', type: 'dropdown', options: [
+      { label: 'All locations', href: '/locations' },
+      { label: 'Bengaluru', href: '/locations/bengaluru/' },
+      { label: 'Chennai', href: '/locations/chennai/' }
+    ]},
     { label: 'Gallery', href: '/gallery', type: 'route' },
     { label: 'Packages', href: '/packages', type: 'dropdown', options: [
       { label: 'Bengaluru', href: '/packages' },

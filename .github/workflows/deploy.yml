@@ -11,7 +11,7 @@ permissions: { contents: write } # only to push the built files to the `hostinge
 concurrency: { group: deploy, cancel-in-progress: false }
 env:
   OUT: dist          # build output folder (Next export: out, Vite: dist)
-  BLOG_OUT: dist/media/blog # where post pages land, one folder per post
+  BLOG_OUT: dist/media/blog dist/locations/*/blog # where post pages land (space-separated, globs ok), one folder per post
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -25,7 +25,7 @@ jobs:
       - name: Every post file became a page
         run: |
           want=$(find content/blog -maxdepth 1 -name '*.json' ! -name '_*' 2>/dev/null | wc -l)
-          got=$(find "$BLOG_OUT" -mindepth 1 -maxdepth 1 -type d ! -name _none 2>/dev/null | wc -l)
+          got=$(find $BLOG_OUT -mindepth 1 -maxdepth 1 -type d ! -name _none 2>/dev/null | wc -l) # unquoted: several folders
           echo "posts: $want files, $got pages"
           test "$got" -ge "$want"
           test -f "$OUT/index.html"

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Navigation } from '@/components/ui/navigation';
 import { Footer } from '@/components/ui/footer';
 import { BookingModal } from '@/components/ui/booking-modal';
@@ -310,6 +310,10 @@ const Locations = () => {
                           Get Directions
                         </Button>
                       </div>
+                      {/* Each city's own page (D-28): hours, photos, FAQs, booking. */}
+                      <Link to={`/locations/${location.id}/`} className="mt-5 inline-block font-medium text-primary underline underline-offset-4">
+                        More about Macaw {location.city}
+                      </Link>
                     </Card>
                   </div>
                 </div>

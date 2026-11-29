@@ -23,8 +23,8 @@ export const LOCATIONS = {
     addressRegion: 'Karnataka',
     postalCode: '560068',
     openingHours: 'Mo-Su 12:00-01:00',
-    latitude: 12.8697,
-    longitude: 77.6267,
+    latitude: 12.8842461, // Google listing (was 12.8697, ~2.4 km off)
+    longitude: 77.6434432,
     reservationUrl: 'https://webbook.wegsoft.com/H7G6F5E4D3C2B1A0Z9Y8',
     image: DEFAULT_OG_IMAGE,
     description:
@@ -42,8 +42,8 @@ export const LOCATIONS = {
     addressRegion: 'Tamil Nadu',
     postalCode: '600119',
     openingHours: 'Mo-Su 12:00-23:30',
-    latitude: 12.9006,
-    longitude: 80.2204,
+    latitude: 12.9013894, // Google listing (was 12.9006, ~730 m off)
+    longitude: 80.2272777,
     reservationUrl: 'https://webbook.wegsoft.com/Q8W7E6R5T4Y3U2I1O0',
     image: CHENNAI_OG_IMAGE,
     description:

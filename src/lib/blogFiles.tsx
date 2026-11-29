@@ -7,7 +7,7 @@ import facts from '../../content/blog/_facts.json';
 type Section = { heading: string; paragraphs: string[]; list?: string[] };
 type PostFile = {
   slug: string; title: string; description: string; datePublished: string; image: string; imageAlt: string;
-  keywords: string[]; sections: Section[]; category?: string; author?: string;
+  keywords: string[]; sections: Section[]; category?: string; author?: string; outlet?: string;
 };
 
 const FACTS = facts as Record<string, string>;
@@ -45,6 +45,11 @@ export const filePosts = Object.values(files)
       image: p.image,
       excerpt: fill(p.description),
       category: p.category || 'lifestyle',
+      outlet: p.outlet,
       content,
     };
   });
+
+// Outlet posts ("outlet": "bengaluru") live under the city page (D-28); others under /media/blog/.
+export const postUrl = (p: { slug: string; outlet?: string }) => (p.outlet ? `/locations/${p.outlet}/blog/${p.slug}/` : `/media/blog/${p.slug}`);
+export const postsFor = (outlet: string) => filePosts.filter((p) => p.outlet === outlet);
