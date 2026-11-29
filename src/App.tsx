@@ -14,6 +14,7 @@ const Packages = lazy(() => import("./pages/Packages"));
 const ChennaiPackages = lazy(() => import("./pages/ChennaiPackages"));
 const Media = lazy(() => import("./pages/Media"));
 const BlogDetail = lazy(() => import("./pages/BlogDetail"));
+const OutletPage = lazy(() => import("./pages/Outlet"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -37,6 +38,9 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/about-us" element={<AboutUs />} />
             <Route path="/locations" element={<Locations />} />
+            {/* City pages + their posts (D-28). */}
+            <Route path="/locations/:outlet" element={<OutletPage />} />
+            <Route path="/locations/:outlet/blog/:slug" element={<BlogDetail />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/packages" element={<Packages />} />
             <Route path="/chennai-packages" element={<ChennaiPackages />} />

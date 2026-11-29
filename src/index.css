@@ -345,3 +345,8 @@ All colors MUST be HSL.
     overflow: hidden;
   }
 }
+
+/* Outlet pages: one entrance moment for the hero (strong ease-out, short); none for reduced motion. */
+@keyframes outlet-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.outlet-rise { animation: outlet-rise 600ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@media (prefers-reduced-motion: reduce) { .outlet-rise { animation: none; } }

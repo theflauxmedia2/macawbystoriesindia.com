@@ -23,7 +23,7 @@ function postalAddress(location: (typeof LOCATIONS)[LocationKey]) {
 
 export function buildRestaurantSchema(locationKey: LocationKey) {
   const location = LOCATIONS[locationKey];
-  const path = `/locations#${location.slug}`;
+  const path = `/locations/${location.slug}/`; // each city's own page (D-28)
 
   return {
     '@type': ['Restaurant', 'BarOrPub', 'NightClub'],
