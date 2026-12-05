@@ -46,7 +46,7 @@ const App = () => (
             <Route path="/chennai-packages" element={<ChennaiPackages />} />
             <Route path="/media" element={<Media />} />
             <Route path="/media/blog/:slug" element={<BlogDetail />} />
-            <Route path="/blog" element={<Navigate to="/media" replace />} />
+            <Route path="/blog" element={<Navigate to="/media#blog" replace />} />
             <Route path="/events" element={<Navigate to="/packages" replace />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />

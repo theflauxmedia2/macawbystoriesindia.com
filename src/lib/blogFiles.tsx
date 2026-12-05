@@ -22,13 +22,13 @@ export const filePosts = Object.values(files)
     const content: ReactNode = (
       <div>
         {p.sections.map((s) => (
-          <section key={s.heading} className="mb-8">
-            <h2 className="font-cinzel text-2xl font-bold text-primary mb-3">{fill(s.heading)}</h2>
+          <section key={s.heading} className="mb-10 last:mb-0">
+            <h2 className="font-cinzel text-2xl md:text-3xl font-bold leading-snug text-primary mb-4">{fill(s.heading)}</h2>
             {s.paragraphs.map((t) => (
-              <p key={t} className="text-foreground leading-relaxed mb-4">{fill(t)}</p>
+              <p key={t} className="text-lg text-foreground leading-relaxed mb-5">{fill(t)}</p>
             ))}
             {s.list && (
-              <ul className="list-disc pl-6 space-y-2 text-foreground">
+              <ul className="list-disc marker:text-primary pl-6 space-y-2 text-lg leading-relaxed text-foreground mb-5">
                 {s.list.map((t) => <li key={t}>{fill(t)}</li>)}
               </ul>
             )}
@@ -43,6 +43,7 @@ export const filePosts = Object.values(files)
       date: p.datePublished,
       readTime: `${Math.max(1, Math.round(words / 200))} min read`,
       image: p.image,
+      imageAlt: p.imageAlt,
       excerpt: fill(p.description),
       category: p.category || 'lifestyle',
       outlet: p.outlet,

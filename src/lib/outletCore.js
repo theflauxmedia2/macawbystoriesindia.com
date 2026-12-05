@@ -7,7 +7,12 @@ export const SITE = "https://macawbystoriesindia.com";
 // posts live under it (D-28).
 export const outletUrl = (slug) => `${SITE}/locations/${slug}/`;
 
-const ALL_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+// "2026-12-05" -> "5 December 2026". By hand, not toLocaleDateString: that differs between Node and browsers and
+// reads the date in the visitor's time zone (a US visitor saw the day before).
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const formatDate = (iso) => { const [y, m, d] = iso.split("-"); return `${+d} ${MONTHS[m - 1]} ${y}`; };
+
+const ALL_DAYS =["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 // Google LocalBusiness docs: one entry per location, `url` = that location's page, geo to 5+ decimals.
 export function outletJsonLd(o) {

@@ -10,11 +10,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { ExternalLink, Calendar, Newspaper, BookOpen, User, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { filePosts } from '@/lib/blogFiles';
+import { filePosts, postUrl } from '@/lib/blogFiles';
+import { formatDate } from '@/lib/outletCore.js';
 
 const Media = () => {
   const seo = pageSeo.media;
-  const [activeTab, setActiveTab] = useState('press-releases');
+  // /media#blog (and /blog) open the Blog tab, so post pages can link back to their list.
+  const [activeTab, setActiveTab] = useState(() => (window.location.hash === '#blog' ? 'blogs' : 'press-releases'));
 
   const pressReleases = [
     {
@@ -139,8 +141,9 @@ const Media = () => {
     },
     // Posts from content/blog/*.json, newest first, after the hand-written ones above.
     ...filePosts.map((p, i) => ({ id: 1000 + i, title: p.title, slug: p.slug, excerpt: p.excerpt, content: p.excerpt,
-      category: p.category, author: p.author, date: p.date, readTime: p.readTime, image: p.image, featured: false })),
-  ];
+      category: p.category, author: p.author, date: p.date, readTime: p.readTime, image: p.image, imageAlt: p.imageAlt,
+      url: postUrl(p), featured: false })),
+  ].sort((a, b) => b.date.localeCompare(a.date)); // newest first (content/blog/README.md promises it)
 
   const filteredPosts = selectedCategory === 'all' 
     ? blogPosts 
@@ -186,7 +189,7 @@ const Media = () => {
         </section>
 
         {/* Tabs Section */}
-        <section className="py-12 px-4">
+        <section id="blog" className="py-12 px-4 scroll-mt-20">
           <div className="container mx-auto max-w-7xl">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
               <div className="flex justify-center mb-8">
@@ -289,7 +292,7 @@ const Media = () => {
                             <div className="flex items-center space-x-4 text-sm text-foreground mb-4">
                               <div className="flex items-center space-x-2">
                                 <Calendar className="w-4 h-4" />
-                                <span>{new Date(featuredPost.date).toLocaleDateString()}</span>
+                                <time dateTime={featuredPost.date}>{formatDate(featuredPost.date)}</time>
                               </div>
                               <div className="flex items-center space-x-2">
                                 <User className="w-4 h-4" />
@@ -354,8 +357,12 @@ const Media = () => {
                           <div className="relative overflow-hidden">
                             <img
                               src={post.image}
-                              alt={post.title}
-                              className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                              alt={('imageAlt' in post && post.imageAlt) || post.title}
+                              width={600}
+                              height={400}
+                              loading="lazy"
+                              decoding="async"
+                              className="aspect-[3/2] w-full object-cover group-hover:scale-110 transition-transform duration-500"
                             />
                             <div className="absolute top-4 left-4">
                               <Badge variant="secondary" className="capitalize">
@@ -368,7 +375,7 @@ const Media = () => {
                             <div className="flex items-center space-x-4 text-xs text-foreground/70 mb-3">
                               <div className="flex items-center space-x-1">
                                 <Calendar className="w-3 h-3" />
-                                <span>{new Date(post.date).toLocaleDateString()}</span>
+                                <time dateTime={post.date}>{formatDate(post.date)}</time>
                               </div>
                               <div className="flex items-center space-x-1">
                                 <Clock className="w-3 h-3" />
@@ -387,7 +394,7 @@ const Media = () => {
                             <div className="flex items-center justify-between">
                               <span className="text-xs text-foreground/60">By {post.author}</span>
                               <Link 
-                                to={`/media/blog/${post.slug}`}
+                                to={'url' in post ? post.url : `/media/blog/${post.slug}`}
                                 className="text-primary hover:text-primary/80 text-sm"
                               >
                                 Read More →

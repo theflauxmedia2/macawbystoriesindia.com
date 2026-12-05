@@ -7,7 +7,7 @@
 // A bad city entry or post fails the build, so nothing broken goes live.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { SITE, outletJsonLd, outletUrl } from "../src/lib/outletCore.js";
+import { SITE, formatDate, outletJsonLd, outletUrl } from "../src/lib/outletCore.js";
 
 const DIR = "content/blog";
 const DIST = "dist";
@@ -91,7 +91,7 @@ for (const o of Object.values(outlets)) {
 for (const p of posts) {
   const o = p.outlet ? outlets[p.outlet] : null;
   const url = `${SITE}${postPath(p)}`;
-  const body = `<main><article><h1>${esc(p.title)}</h1><p><time datetime="${p.datePublished}">${p.datePublished}</time>${o ? ` | <a href="/locations/${o.slug}/">${esc(o.name)}</a>` : ""}</p>` +
+  const body = `<main><article><h1>${esc(p.title)}</h1><p><time datetime="${p.datePublished}">${formatDate(p.datePublished)}</time>${o ? ` | <a href="/locations/${o.slug}/">${esc(o.name)}</a>` : ""}</p>` +
     `<img src="${esc(p.image)}" alt="${esc(p.imageAlt)}">` +
     p.sections.map((s) => `<h2>${esc(s.heading)}</h2>${s.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}${s.list ? `<ul>${s.list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}`).join("") + `</article></main>`;
   page(postPath(p), { title: `${p.title} | Macaw by Stories`, description: p.description, image: p.image, body, jsonLd: {

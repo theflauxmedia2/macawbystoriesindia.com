@@ -6,6 +6,7 @@ import { PageHead } from '@/components/seo/PageHead';
 import NotFound from '@/pages/NotFound';
 import { outlets, outletJsonLd, outletUrl, otherOutlet, type Outlet } from '@/lib/outlets';
 import { postsFor, postUrl } from '@/lib/blogFiles';
+import { formatDate } from '@/lib/outletCore.js';
 
 // One page per Macaw outlet (D-28), from src/data/outlets.json: the two pages differ by real details and their
 // own photos, never by a swapped name. Site theme: deep forest background, gold accents, Cinzel headings.
@@ -183,13 +184,15 @@ const OutletPage = () => {
               {posts.slice(0, 3).map((p) => (
                 <li key={p.slug}>
                   <Link to={postUrl(p)} className="group block">
-                    <img src={p.image} alt={p.title} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-2xl object-cover" />
-                    <h3 className="mt-4 text-xl font-semibold text-foreground group-hover:underline group-hover:underline-offset-4">{p.title}</h3>
+                    <img src={p.image} alt={p.imageAlt} width={600} height={400} loading="lazy" decoding="async" className="aspect-[3/2] w-full rounded-2xl object-cover" />
+                    <time dateTime={p.date} className="mt-4 block text-sm text-muted-foreground">{formatDate(p.date)}</time>
+                    <h3 className="mt-1 text-xl font-semibold text-foreground group-hover:underline group-hover:underline-offset-4">{p.title}</h3>
                     <p className="mt-2 text-muted-foreground">{p.excerpt}</p>
                   </Link>
                 </li>
               ))}
             </ul>
+            <Link to="/media#blog" className="mt-8 inline-block font-medium text-foreground underline underline-offset-4">All stories</Link>
           </section>
         )}
 
