@@ -1,0 +1,28 @@
+{
+  "slug": "welcome-to-the-macaw-by-stories-blog",
+  "title": "Welcome to the Macaw by Stories blog",
+  "heroTitle": "Welcome to our blog",
+  "description": "The Macaw by Stories blog: news from our team, new dishes and drinks, events and tips for planning your next visit, all in one place.",
+  "datePublished": "2026-12-05",
+  "image": "/food/1.webp",
+  "imageAlt": "A glass of red festive drink with an orange peel beside a small holiday wreath",
+  "keywords": [
+    "macaw by stories blog"
+  ],
+  "sections": [
+    {
+      "heading": "What you will find on the Macaw by Stories blog",
+      "paragraphs": [
+        "Short reads on new dishes and drinks, upcoming events and what is happening at our venue.",
+        "Every post is based on details our team has confirmed."
+      ]
+    },
+    {
+      "heading": "Plan your visit",
+      "paragraphs": [
+        "For timings, menus and bookings, see the other pages of this website. New posts appear on this page as they are published."
+      ]
+    }
+  ],
+  "outlet": "bengaluru"
+}
