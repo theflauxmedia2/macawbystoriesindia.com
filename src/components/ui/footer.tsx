@@ -68,6 +68,11 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
+                <a href="/media#blog" className="text-cream/80 hover:text-gold transition-smooth text-sm sm:text-base">
+                  Blog
+                </a>
+              </li>
+              <li>
                 <a href="/packages" className="text-cream/80 hover:text-gold transition-smooth text-sm sm:text-base">
                   Packages
                 </a>
