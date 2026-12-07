@@ -4,10 +4,10 @@
 import type { ReactNode } from 'react';
 import facts from '../../content/blog/_facts.json';
 
-type Section = { heading: string; paragraphs: string[]; list?: string[] };
+type Section = { heading?: string; paragraphs: string[]; list?: string[] };
 type PostFile = {
   slug: string; title: string; description: string; datePublished: string; image: string; imageAlt: string;
-  keywords: string[]; sections: Section[]; category?: string; author?: string; outlet?: string;
+  keywords: string[]; sections: Section[]; category?: string; author?: string; outlet?: string; featured?: boolean;
 };
 
 const FACTS = facts as Record<string, string>;
@@ -21,9 +21,9 @@ export const filePosts = Object.values(files)
     const words = p.sections.flatMap((s) => [...s.paragraphs, ...(s.list ?? [])]).join(' ').split(/\s+/).length;
     const content: ReactNode = (
       <div>
-        {p.sections.map((s) => (
-          <section key={s.heading} className="mb-10 last:mb-0">
-            <h2 className="font-cinzel text-2xl md:text-3xl font-bold leading-snug text-primary mb-4">{fill(s.heading)}</h2>
+        {p.sections.map((s, i) => (
+          <section key={i} className="mb-10 last:mb-0">
+            {s.heading && <h2 className="font-cinzel text-2xl md:text-3xl font-bold leading-snug text-primary mb-4">{fill(s.heading)}</h2>}
             {s.paragraphs.map((t) => (
               <p key={t} className="text-lg text-foreground leading-relaxed mb-5">{fill(t)}</p>
             ))}
@@ -47,10 +47,11 @@ export const filePosts = Object.values(files)
       excerpt: fill(p.description),
       category: p.category || 'lifestyle',
       outlet: p.outlet,
+      featured: p.featured === true,
       content,
     };
   });
 
 // Outlet posts ("outlet": "bengaluru") live under the city page (D-28); others under /media/blog/.
-export const postUrl = (p: { slug: string; outlet?: string }) => (p.outlet ? `/locations/${p.outlet}/blog/${p.slug}/` : `/media/blog/${p.slug}`);
+export const postUrl = (p: { slug: string; outlet?: string }) => (p.outlet ? `/locations/${p.outlet}/blog/${p.slug}/` : `/media/blog/${p.slug}/`);
 export const postsFor = (outlet: string) => filePosts.filter((p) => p.outlet === outlet);

@@ -66,83 +66,10 @@ const Media = () => {
   ];
 
   const blogPosts = [
-    {
-      id: 1,
-      title: '5 Must-Try Cocktails at Macaw',
-      slug: '5-must-try-cocktails-at-macaw',
-      excerpt: 'Discover our signature cocktails that perfectly capture the essence of tropical luxury and urban sophistication.',
-      content: 'From our famous Macaw Sunset to the mysterious Forest Floor, each cocktail tells a story...',
-      category: 'cocktails',
-      author: 'Mixologist Team',
-      date: '2024-01-15',
-      readTime: '5 min read',
-      image: '/food/10.webp',
-      featured: true,
-    },
-    {
-      id: 2,
-      title: 'Behind the Design: The Story of Our Tropical Paradise',
-      slug: 'behind-the-design-the-story-of-our-tropical-paradise',
-      excerpt: 'Take a journey through the creative process behind our stunning rooftop designs that blend nature with luxury.',
-      content: 'Our design philosophy centers around creating immersive experiences...',
-      category: 'lifestyle',
-      author: 'Design Team',
-      date: '2024-01-12',
-      readTime: '7 min read',
-      image: '/lovable-uploads/6f51ee45-ebd9-4968-87bc-81a4529c0ac4.webp',
-    },
-    {
-      id: 3,
-      title: 'How to Host the Perfect Corporate Event in Bangalore',
-      slug: 'how-to-host-the-perfect-corporate-event-in-bangalore',
-      excerpt: 'Planning a corporate event? Discover why Macaw Bangalore is the perfect venue for business celebrations.',
-      content: 'Corporate events require the perfect blend of professionalism and entertainment...',
-      category: 'events',
-      author: 'Events Team',
-      date: '2024-01-10',
-      readTime: '6 min read',
-      image: '/party/1.webp',
-    },
-    {
-      id: 4,
-      title: 'Spotlight on Our Signature Sushi Platters',
-      slug: 'spotlight-on-our-signature-sushi-platters',
-      excerpt: 'Explore the artistry behind our Japanese-inspired cuisine that perfectly complements our tropical ambiance.',
-      content: 'Fresh, vibrant, and expertly crafted - our sushi selection...',
-      category: 'food',
-      author: 'Chef Team',
-      date: '2024-01-08',
-      readTime: '4 min read',
-      image: '/food/1.webp',
-    },
-    {
-      id: 5,
-      title: 'Weekend Vibes: Best Times to Visit Macaw Chennai',
-      slug: 'weekend-vibes-best-times-to-visit-macaw-chennai',
-      excerpt: 'From sunset sessions to late-night DJ sets, discover the perfect time to experience our Chennai location.',
-      content: 'Chennai offers unique coastal vibes that change throughout the day...',
-      category: 'lifestyle',
-      author: 'Macaw Team',
-      date: '2024-01-05',
-      readTime: '5 min read',
-      image: '/lovable-uploads/72010d4f-e3e8-494a-9834-c311e846743e.webp',
-    },
-    {
-      id: 6,
-      title: 'The Art of Rooftop Entertainment',
-      slug: 'the-art-of-rooftop-entertainment',
-      excerpt: 'Learn about our approach to creating unforgettable entertainment experiences across both locations.',
-      content: 'Entertainment at Macaw goes beyond just music...',
-      category: 'events',
-      author: 'Entertainment Team',
-      date: '2024-01-03',
-      readTime: '6 min read',
-      image: '/party/2.webp',
-    },
-    // Posts from content/blog/*.json, newest first, after the hand-written ones above.
+    // Posts from content/blog/*.json (the 2024 hand-written ones moved there 7 Dec).
     ...filePosts.map((p, i) => ({ id: 1000 + i, title: p.title, slug: p.slug, excerpt: p.excerpt, content: p.excerpt,
       category: p.category, author: p.author, date: p.date, readTime: p.readTime, image: p.image, imageAlt: p.imageAlt,
-      url: postUrl(p), featured: false })),
+      url: postUrl(p), featured: p.featured })),
   ].sort((a, b) => b.date.localeCompare(a.date)); // newest first (content/blog/README.md promises it)
 
   const filteredPosts = selectedCategory === 'all' 
@@ -313,7 +240,7 @@ const Media = () => {
                             </p>
                             
                             <Link
-                              to={`/media/blog/${featuredPost.slug}`}
+                              to={featuredPost.url}
                               className="bg-gradient-gold text-charcoal hover:shadow-luxury transition-smooth w-fit px-4 py-2 rounded-md inline-block"
                             >
                               Read Full Story
@@ -394,7 +321,7 @@ const Media = () => {
                             <div className="flex items-center justify-between">
                               <span className="text-xs text-foreground/60">By {post.author}</span>
                               <Link 
-                                to={'url' in post ? post.url : `/media/blog/${post.slug}`}
+                                to={post.url}
                                 className="text-primary hover:text-primary/80 text-sm"
                               >
                                 Read More →

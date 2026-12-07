@@ -40,9 +40,10 @@ function load(file) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.datePublished)) throw new Error(`${file}: datePublished must be YYYY-MM-DD`);
   if (p.outlet != null && !outlets[p.outlet]) throw new Error(`${file}: unknown outlet "${p.outlet}" (known: ${Object.keys(outlets).join(", ")})`);
   if (!Array.isArray(p.keywords) || !Array.isArray(p.sections) || !p.sections.length) throw new Error(`${file}: needs keywords[] and sections[]`);
-  for (const s of p.sections) if (!isText(s.heading) || !Array.isArray(s.paragraphs)) throw new Error(`${file}: every section needs a heading and paragraphs[]`);
+  // heading is optional: the 2024 posts (moved from BlogDetail.tsx, 7 Dec) open and close with text under no heading.
+  for (const s of p.sections) if ((s.heading != null && !isText(s.heading)) || !Array.isArray(s.paragraphs)) throw new Error(`${file}: every section needs paragraphs[] (and a heading, if any, with text)`);
   return { ...p, title: fill(p.title, file), description: fill(p.description, file),
-    sections: p.sections.map((s) => ({ heading: fill(s.heading, file), paragraphs: s.paragraphs.map((t) => fill(t, file)), list: s.list?.map((t) => fill(t, file)) })) };
+    sections: p.sections.map((s) => ({ heading: s.heading == null ? undefined : fill(s.heading, file), paragraphs: s.paragraphs.map((t) => fill(t, file)), list: s.list?.map((t) => fill(t, file)) })) };
 }
 const posts = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".json") && !f.startsWith("_")).map(load) : [];
 const postPath = (p) => (p.outlet ? `/locations/${p.outlet}/blog/${p.slug}/` : `/media/blog/${p.slug}/`);
@@ -93,7 +94,7 @@ for (const p of posts) {
   const url = `${SITE}${postPath(p)}`;
   const body = `<main><article><h1>${esc(p.title)}</h1><p><time datetime="${p.datePublished}">${formatDate(p.datePublished)}</time>${o ? ` | <a href="/locations/${o.slug}/">${esc(o.name)}</a>` : ""}</p>` +
     `<img src="${esc(p.image)}" alt="${esc(p.imageAlt)}">` +
-    p.sections.map((s) => `<h2>${esc(s.heading)}</h2>${s.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}${s.list ? `<ul>${s.list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}`).join("") + `</article></main>`;
+    p.sections.map((s) => `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}${s.list ? `<ul>${s.list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}`).join("") + `</article></main>`;
   page(postPath(p), { title: `${p.title} | Macaw by Stories`, description: p.description, image: p.image, body, jsonLd: {
     "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.datePublished,
     image: `${SITE}${p.image}`, mainEntityOfPage: url, keywords: p.keywords.join(", "),
