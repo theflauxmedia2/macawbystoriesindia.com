@@ -1,0 +1,12 @@
+/* TEAM */
+Site: Macaw by Stories
+URL: https://macawbystoriesindia.com/
+
+/* THANKS */
+Built with React + Vite + Tailwind CSS
+Website by TheFlauxMedia — https://theflauxmedia.in
+
+/* CONTACT */
+Bangalore: +91-8068507673
+Chennai: +91-8045883769
+Instagram: @macawchennai
