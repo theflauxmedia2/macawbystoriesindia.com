@@ -33,9 +33,9 @@ const fill = (text, file) => text.replace(/\{\{(\w+)\}\}/g, (_, name) => {
   return facts[name];
 });
 
-// D-55: bare web addresses become links, and a section may carry one button (https only). Same rules as BlogBits.tsx.
+// D-55: bare web addresses become links, and a section may carry buttons (https only). Same rules as BlogBits.tsx.
 const linked = (t) => t.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)\]'])/).map((s, i) => (i % 2 ? `<a href="${esc(s)}">${esc(s)}</a>` : esc(s))).join("");
-const button = (b) => (b?.url?.startsWith("https://") ? `<p><a href="${esc(b.url)}">${esc(b.label)}</a></p>` : "");
+const buttons = (list = []) => list.filter((b) => b.url?.startsWith("https://")).map((b) => `<p><a href="${esc(b.url)}">${esc(b.label)}</a></p>`).join("");
 
 function load(file) {
   const p = JSON.parse(readFileSync(path.join(DIR, file), "utf8"));
@@ -47,7 +47,7 @@ function load(file) {
   // heading is optional: the 2024 posts (moved from BlogDetail.tsx, 7 Dec) open and close with text under no heading.
   for (const s of p.sections) if ((s.heading != null && !isText(s.heading)) || !Array.isArray(s.paragraphs)) throw new Error(`${file}: every section needs paragraphs[] (and a heading, if any, with text)`);
   return { ...p, title: fill(p.title, file), description: fill(p.description, file),
-    sections: p.sections.map((s) => ({ heading: s.heading == null ? undefined : fill(s.heading, file), paragraphs: s.paragraphs.map((t) => fill(t, file)), list: s.list?.map((t) => fill(t, file)), button: s.button })) };
+    sections: p.sections.map((s) => ({ heading: s.heading == null ? undefined : fill(s.heading, file), paragraphs: s.paragraphs.map((t) => fill(t, file)), list: s.list?.map((t) => fill(t, file)), buttons: s.buttons })) };
 }
 const posts = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".json") && !f.startsWith("_")).map(load) : [];
 const postPath = (p) => (p.outlet ? `/locations/${p.outlet}/blog/${p.slug}/` : `/media/blog/${p.slug}/`);
@@ -98,7 +98,7 @@ for (const p of posts) {
   const url = `${SITE}${postPath(p)}`;
   const body = `<main><article><h1>${esc(p.title)}</h1><p><time datetime="${p.datePublished}">${formatDate(p.datePublished)}</time>${o ? ` | <a href="/locations/${o.slug}/">${esc(o.name)}</a>` : ""}</p>` +
     `<img src="${esc(p.image)}" alt="${esc(p.imageAlt)}">` +
-    p.sections.map((s) => `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.paragraphs.map((t) => `<p>${linked(t)}</p>`).join("")}${s.list ? `<ul>${s.list.map((t) => `<li>${linked(t)}</li>`).join("")}</ul>` : ""}${button(s.button)}`).join("") + `</article></main>`;
+    p.sections.map((s) => `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${s.paragraphs.map((t) => `<p>${linked(t)}</p>`).join("")}${s.list ? `<ul>${s.list.map((t) => `<li>${linked(t)}</li>`).join("")}</ul>` : ""}${buttons(s.buttons)}`).join("") + `</article></main>`;
   page(postPath(p), { title: `${p.title} | Macaw by Stories`, description: p.description, image: p.image, body, jsonLd: {
     "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.datePublished,
     image: `${SITE}${p.image}`, mainEntityOfPage: url, keywords: p.keywords.join(", "),

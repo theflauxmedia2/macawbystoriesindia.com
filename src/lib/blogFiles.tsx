@@ -2,10 +2,10 @@
 // pages/BlogDetail.tsx and the list in pages/Media.tsx, so both pages show them next to the older posts.
 // Checks and the plain-HTML copies for search engines happen at build time in scripts/prerender-blog.mjs.
 import type { ReactNode } from 'react';
-import { BlogButton, Linked } from '@/components/BlogBits';
+import { BlogButtons, Linked } from '@/components/BlogBits';
 import facts from '../../content/blog/_facts.json';
 
-type Section = { heading?: string; paragraphs: string[]; list?: string[]; button?: { label: string; url: string } };
+type Section = { heading?: string; paragraphs: string[]; list?: string[]; buttons?: { label: string; url: string }[] };
 type PostFile = {
   slug: string; title: string; description: string; datePublished: string; image: string; imageAlt: string;
   keywords: string[]; sections: Section[]; category?: string; author?: string; outlet?: string; featured?: boolean;
@@ -33,7 +33,7 @@ export const filePosts = Object.values(files)
                 {s.list.map((t) => <li key={t}><Linked text={fill(t)} /></li>)}
               </ul>
             )}
-            <BlogButton button={s.button} />
+            <BlogButtons buttons={s.buttons} />
           </section>
         ))}
       </div>
@@ -52,7 +52,7 @@ export const filePosts = Object.values(files)
       featured: p.featured === true,
       content,
       // The last section may already end with a booking button (D-55): don't show two in a row.
-      endsWithBooking: p.sections.slice(-1).some((s) => s.button?.url.includes('reservego.co')),
+      endsWithBooking: p.sections.slice(-1).some((s) => s.buttons?.some((b) => b.url.includes('reservego.co'))),
     };
   });
 

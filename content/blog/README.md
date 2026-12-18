@@ -13,7 +13,7 @@ Copy an existing post and change:
 - `image` (a file under `public/`, e.g. `/food/10.webp`) and `imageAlt`.
 - `keywords` — a list of phrases.
 - `sections` — each `{ "heading": "…", "paragraphs": ["…"], "list": ["…"] }` (`list` optional).
-  A section may also have `"button": { "label": "Book a table", "url": "https://…" }` (https only), shown under its text.
+  A section may also have `"buttons": [{ "label": "Book a table", "url": "https://…" }]` (https only), shown side by side under its text.
   Bare web addresses in the text become links.
 
 Optional: `category` (`food`, `cocktails`, `events`, `lifestyle`; default `lifestyle`) and `author`.
