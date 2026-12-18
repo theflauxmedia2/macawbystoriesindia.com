@@ -120,13 +120,15 @@ const BlogDetail = () => {
                   >
                     {outlet ? `Visit Macaw ${outlet.area} →` : 'Explore Our Locations →'}
                   </Button>
-                  <Button
-                    variant="outline"
-                    className="border-primary text-primary hover:bg-primary/10 transition-smooth"
-                    onClick={() => window.open(outlet?.booking ?? 'https://webbook.wegsoft.com/H7G6F5E4D3C2B1A0Z9Y8', '_blank', 'noopener,noreferrer')}
-                  >
-                    Make a Reservation →
-                  </Button>
+                  {!blog.endsWithBooking && (
+                    <Button
+                      variant="outline"
+                      className="border-primary text-primary hover:bg-primary/10 transition-smooth"
+                      onClick={() => window.open(outlet?.booking ?? 'https://webbook.wegsoft.com/H7G6F5E4D3C2B1A0Z9Y8', '_blank', 'noopener,noreferrer')}
+                    >
+                      Make a Reservation →
+                    </Button>
+                  )}
                 </div>
               </Card>
             </div>

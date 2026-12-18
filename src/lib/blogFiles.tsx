@@ -2,9 +2,10 @@
 // pages/BlogDetail.tsx and the list in pages/Media.tsx, so both pages show them next to the older posts.
 // Checks and the plain-HTML copies for search engines happen at build time in scripts/prerender-blog.mjs.
 import type { ReactNode } from 'react';
+import { BlogButton, Linked } from '@/components/BlogBits';
 import facts from '../../content/blog/_facts.json';
 
-type Section = { heading?: string; paragraphs: string[]; list?: string[] };
+type Section = { heading?: string; paragraphs: string[]; list?: string[]; button?: { label: string; url: string } };
 type PostFile = {
   slug: string; title: string; description: string; datePublished: string; image: string; imageAlt: string;
   keywords: string[]; sections: Section[]; category?: string; author?: string; outlet?: string; featured?: boolean;
@@ -25,13 +26,14 @@ export const filePosts = Object.values(files)
           <section key={i} className="mb-10 last:mb-0">
             {s.heading && <h2 className="font-cinzel text-2xl md:text-3xl font-bold leading-snug text-primary mb-4">{fill(s.heading)}</h2>}
             {s.paragraphs.map((t) => (
-              <p key={t} className="text-lg text-foreground leading-relaxed mb-5">{fill(t)}</p>
+              <p key={t} className="text-lg text-foreground leading-relaxed mb-5"><Linked text={fill(t)} /></p>
             ))}
             {s.list && (
               <ul className="list-disc marker:text-primary pl-6 space-y-2 text-lg leading-relaxed text-foreground mb-5">
-                {s.list.map((t) => <li key={t}>{fill(t)}</li>)}
+                {s.list.map((t) => <li key={t}><Linked text={fill(t)} /></li>)}
               </ul>
             )}
+            <BlogButton button={s.button} />
           </section>
         ))}
       </div>
@@ -49,6 +51,8 @@ export const filePosts = Object.values(files)
       outlet: p.outlet,
       featured: p.featured === true,
       content,
+      // The last section may already end with a booking button (D-55): don't show two in a row.
+      endsWithBooking: p.sections.slice(-1).some((s) => s.button?.url.includes('reservego.co')),
     };
   });
 
